@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories &amp; Fun Facts | Philippines Watch Dogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Finale.css = shared look (background, collage, signup, buttons). Stories.css = this page only. -->
+    <link rel="stylesheet" href="FirstPage.css">
+    <link rel="stylesheet" href="FunFacts.css">
+</head>
+<body id="top">
+
+    <div class="flag-bg" aria-hidden="true"></div>
+
+    <aside class="collage">
+        <img src="sidepic.jpg" alt="Illustration of a boy flying a kite on a rooster atop a cart carried by animals">
+    </aside>
+
+    <main class="main">
+
+        <header class="dd-header">
+            <div class="dd-header-text">
+                <a class="back-link" href="Lobby.html"><span aria-hidden="true">←</span> Back to Lobby</a>
+                <p class="today" id="today">Today</p>
+                <h1 class="dd-title">Stories &amp; Fun Facts</h1>
+                <p class="dd-intro">
+                    Discover Filipino culture, food, festivals, traditions and surprising trivia. Quick reads,
+                    with links to the full stories.
+                </p>
+            </div>
+            <div class="mascot">
+                <p class="bubble">Did you know? </p>
+                <img src="dog1.png" alt="Our mascot, a blue and red dog">
+            </div>
+        </header>
+
+        <nav class="jump" aria-label="Jump to a section">
+            <a href="#top-story"> Story of the week</a>
+            <a href="#festivals"> Festivals</a>
+            <a href="#food"> Food</a>
+            <a href="#heritage"> Heritage</a>
+            <a href="#fun"> Fun facts</a>
+            <a href="#discussion"> Comments</a>
+        </nav>
+
+        <!-- PHOTOS: put your pictures in a folder called "images" next to this file, using the file
+             names in each card (for example images/lantern-la.jpg). If a photo is missing, the card
+             shows its emoji instead. -->
+
+        <section id="top-story">
+        <div class="section-head">
+            <h2> Story of the week</h2>
+            <p>A Filipino tradition is taking a trip abroad.</p>
+        </div>
+
+        <article class="story featured" style="--c: var(--sun)">
+            <div class="art"><span class="emoji-art" aria-hidden="true"></span><img src="images/lantern-la.jpg" alt="Giant lantern from San Fernando, Pampanga" loading="lazy" onerror="this.remove()"></div>
+            <div class="story-body">
+                <div class="meta"><span class="chip"> Festival on tour</span><span class="date">Nov 28, 2026</span></div>
+                <h3>A giant lantern from San Fernando lights up Los Angeles this Saturday</h3>
+                <p>A 28-foot lantern made by five lantern makers from the City of San Fernando, Pampanga, will be lit
+                in Los Angeles, California on Saturday, November 28. It’s part of the Lunsod Lunsad Giant Lantern
+                Caravan, now in its third year, which brings San Fernando’s lantern-making tradition to Filipino
+                communities abroad and creates opportunities for local artisans and homegrown businesses.</p>
+                <ul class="stats">
+                    <li><strong>28 ft</strong> tall lantern</li>
+                    <li><strong>5</strong> lantern makers</li>
+                    <li><strong>3rd</strong> year of the caravan</li>
+                </ul>
+                <a class="read" href="https://www.sunstar.com.ph/pampanga/csf-giant-lantern-to-shine-in-la" target="_blank" rel="noopener">Read the full story at SunStar <span aria-hidden="true">↗</span></a>
+            </div>
+        </article>
+        </section>
+
+        <section id="festivals">
+            <div class="section-head">
+                <h2> Festivals &amp; Traditions</h2>
+                <p>Lights, colors and celebrations from across the islands.</p>
+            </div>
+            <div class="stories">
+
+                <article class="story" style="--c: var(--red)">
+                    <div class="art"><span class="emoji-art" aria-hidden="true"></span><img src="images/giant-lantern-festival.jpg" alt="Giant lanterns in San Fernando, Pampanga" loading="lazy" onerror="this.remove()"></div>
+                    <div class="story-body">
+                        <div class="meta"><span class="chip"> Tradition</span><span class="date">December</span></div>
+                        <h3>San Fernando, the “Christmas Capital,” gets ready for lantern season</h3>
+                        <p>Last December’s 117th Giant Lantern Festival drew thousands to Robinsons Starmills in San Fernando, Pampanga, where hand-crafted lanterns about six meters (20 feet) tall lit up the night sky. Barangay Bulaon took the grand championship, and exhibitions kept the lights on until January 1. Lantern season returns in December, so check the city tourism office for this year’s dates.</p>
+                        <a class="read" href="https://www.gmanetwork.com/regionaltv/community/111947/barangay-bulaon-wins-117th-giant-lantern-festival-in-pampanga/story" target="_blank" rel="noopener">Read more at GMA Regional TV <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="story" style="--c: var(--blue)">
+                    <div class="art"><span class="emoji-art" aria-hidden="true"></span><img src="images/muph-parol.jpg" alt="Pampanga parol costume" loading="lazy" onerror="this.remove()"></div>
+                    <div class="story-body">
+                        <div class="meta"><span class="chip"> Culture</span><span class="date">Apr 15, 2026</span></div>
+                        <h3>Pampanga’s famous parol became a national costume</h3>
+                        <p>At the Miss Universe Philippines 2026 National Costume Show, Pampanga’s entry was inspired by its Giant Lantern Festival, turning bright colors and intricate lantern patterns into wearable art that celebrates generations of craftsmanship.</p>
+                        <a class="read" href="https://tribune.net.ph/2026/04/15/light-of-the-north-pampangas-lantern-legacy-dazzles-on-muph-2026-stage" target="_blank" rel="noopener">Read more at Daily Tribune <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="food">
+            <div class="section-head">
+                <h2> Food</h2>
+                <p>The flavors the world is talking about.</p>
+            </div>
+            <div class="stories">
+
+                <article class="story" style="--c: var(--sun)">
+                    <div class="art"><span class="emoji-art" aria-hidden="true"></span><img src="images/chicken-inasal.jpg" alt="Chicken inasal" loading="lazy" onerror="this.remove()"></div>
+                    <div class="story-body">
+                        <div class="meta"><span class="chip"> Food</span><span class="date">Apr 2026</span></div>
+                        <h3>Chicken inasal is the world’s 3rd best chicken dish, says TasteAtlas</h3>
+                        <p>In TasteAtlas’s April 2026 list of the 50 best chicken dishes, the smoky grilled inasal na manok from Western Visayas placed third worldwide and first in Southeast Asia. Adobong manok also made the list at No. 40.</p>
+                        <a class="read" href="https://interaksyon.philstar.com/trends-spotlights/2026/04/23/312470/inasal-adobong-manok-earn-spots-in-global-best-chicken-dishes-list/" target="_blank" rel="noopener">Read more at Interaksyon <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="story" style="--c: var(--red)">
+                    <div class="art"><span class="emoji-art" aria-hidden="true"></span><img src="images/filipino-cuisine.jpg" alt="Filipino dishes" loading="lazy" onerror="this.remove()"></div>
+                    <div class="story-body">
+                        <div class="meta"><span class="chip"> Food</span><span class="date">Dec 2025</span></div>
+                        <h3>Filipino cuisine ranks 25th among the world’s best</h3>
+                        <p>TasteAtlas placed Filipino cuisine 25th out of 100 in its 2025 ranking of world cuisines. Its must-try picks included sinigang, inasal, bangus, lumpiang shanghai and adobo.</p>
+                        <a class="read" href="https://e.vnexpress.net/news/travel/food-recipes/filipino-cuisine-25th-best-in-the-world-behind-indonesia-vietnam-and-thailand-tasteatlas-4995292.html" target="_blank" rel="noopener">Read more at VnExpress <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="heritage">
+            <div class="section-head">
+                <h2> Heritage &amp; Culture</h2>
+                <p>Living traditions worth protecting.</p>
+            </div>
+            <div class="stories">
+
+                <article class="story" style="--c: var(--blue)">
+                    <div class="art"><span class="emoji-art" aria-hidden="true"></span><img src="images/asin-tibuok.jpg" alt="Asin tibuok salt from Bohol" loading="lazy" onerror="this.remove()"></div>
+                    <div class="story-body">
+                        <div class="meta"><span class="chip"> Heritage</span><span class="date">Dec 2025</span></div>
+                        <h3>Bohol’s “dinosaur egg” salt joins UNESCO’s heritage list</h3>
+                        <p>UNESCO added the making of asin tibuok, the handmade sea salt of Alburquerque, Bohol, to its list of traditions needing urgent safeguarding. It’s the Philippines’ seventh UNESCO intangible heritage entry and its first food-processing practice on any such list.</p>
+                        <a class="read" href="https://tribune.net.ph/2025/12/10/more-than-preserving-flavor-bohols-asin-tibuok-making-inscribed-in-unescos-urgent-safeguarding-list" target="_blank" rel="noopener">Read more at Daily Tribune <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="story" style="--c: var(--sun)">
+                    <div class="art"><span class="emoji-art" aria-hidden="true"></span><img src="images/unesco-committee.jpg" alt="UNESCO committee" loading="lazy" onerror="this.remove()"></div>
+                    <div class="story-body">
+                        <div class="meta"><span class="chip"> Heritage</span><span class="date">Jun 2026</span></div>
+                        <h3>The Philippines joins UNESCO’s heritage decision-making committee</h3>
+                        <p>In June 2026 the country was elected to the committee that safeguards living traditions around the world, winning 106 votes for a term that runs until 2030. The committee also reviews nominations for UNESCO’s heritage lists.</p>
+                        <a class="read" href="https://mb.com.ph/2026/06/18/philippines-secures-seat-on-unesco-intangible-cultural-heritage-committee-until-2030" target="_blank" rel="noopener">Read more at Manila Bulletin <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="fun">
+            <div class="section-head">
+                <h2> Fun facts</h2>
+                <p>Quick facts to share with your friends and family.</p>
+            </div>
+            <div class="facts">
+                <article><span class="emoji" aria-hidden="true"></span><h3>4 Baroque churches</h3><p>Four Spanish-era churches built between the 16th and 18th centuries are UNESCO World Heritage sites.</p></article>
+                <article><span class="emoji" aria-hidden="true"></span><h3>Hudhud and Darangen</h3><p>The Ifugao hudhud chants and the Maranao Darangen epic are both on UNESCO’s intangible heritage list.</p></article>
+                <article><span class="emoji" aria-hidden="true"></span><h3>Piña weaving</h3><p>Aklan’s piña handloom weaving, famous for its fine fabric, is a UNESCO-recognized tradition.</p></article>
+                <article><span class="emoji" aria-hidden="true"></span><h3>“Dinosaur egg” salt</h3><p>Asin tibuok is a handmade sea salt from Bohol, and its egg-like shape earned it a funny nickname.</p></article>
+                <article><span class="emoji" aria-hidden="true"></span><h3>A Visayan classic</h3><p>Inasal na manok comes from Western Visayan cuisine and is known for its smoky aroma.</p></article>
+                <article><span class="emoji" aria-hidden="true"></span><h3>20 feet tall</h3><p>The giant lanterns of San Fernando can tower about six meters high.</p></article>
+            </div>
+        </section>
+
+        <section id="discussion">
+            <div class="section-head">
+                <h2> Join the conversation</h2>
+                <p>Loved a story? Have a take on a trend? Share a comment and keep it kind.</p>
+            </div>
+
+            <div class="cm-layout">
+                <div class="cm-card cm-form-card">
+                    <h3>Leave a comment</h3>
+                    <form id="cm-form" novalidate>
+                        <div class="cm-field">
+                            <label for="cm-who">Name <span class="cm-opt">(optional)</span></label>
+                            <input type="text" id="cm-who" maxlength="30" placeholder="Anonymous" autocomplete="nickname">
+                        </div>
+                        <div class="cm-field">
+                            <label for="cm-text">Your comment</label>
+                            <textarea id="cm-text" maxlength="300" rows="4" placeholder="What's on your mind?" aria-describedby="cm-err"></textarea>
+                            <p class="cm-count"><span id="cm-count">0</span> / 300</p>
+                            <p class="cm-error" id="cm-err" hidden>Please write something first.</p>
+                        </div>
+                        <button type="submit" class="cm-send">Post comment</button>
+                        <p class="cm-note">For now, comments are saved on this device only.</p>
+                    </form>
+                </div>
+
+                <div class="cm-card cm-list-card" aria-live="polite">
+                    <h3>Comments <span class="cm-total" id="cm-total">(0)</span></h3>
+                    <p class="cm-empty" id="cm-empty">No comments yet. Be the first to say something! </p>
+                    <ul class="cm-comments" id="cm-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <p class="top-link"><a href="#top">↑ Back to top</a></p>
+
+
+        <nav class="button-group pair" aria-label="Page navigation">
+            <a href="Lobby.html" class="btn secondary-btn"><span class="arrow" aria-hidden="true">←</span> Back to Lobby</a>
+            <a href="#discussion" class="btn secondary-btn"> Share a comment</a>
+        </nav>
+
+    </main>
+
+    <script>
+        document.getElementById('today').textContent =
+            'Updated ' + new Date('2026-11-27').toLocaleDateString('en-PH', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    </script>
+    <script>
+        // ---------- Comments ----------
+        const CM_KEY = 'pwd-comments-stories';
+        const cmForm = document.getElementById('cm-form');
+        const cmList = document.getElementById('cm-list');
+        const cmText = document.getElementById('cm-text');
+
+        function cmLoad() {
+            try { return JSON.parse(localStorage.getItem(CM_KEY)) || []; } catch (e) { return []; }
+        }
+        function cmSave(items) {
+            try { localStorage.setItem(CM_KEY, JSON.stringify(items)); } catch (e) {}
+        }
+
+        let cmItems = cmLoad();
+
+        function cmRender() {
+            cmList.textContent = '';
+            document.getElementById('cm-empty').hidden = cmItems.length > 0;
+            document.getElementById('cm-total').textContent = '(' + cmItems.length + ')';
+
+            cmItems.forEach((c) => {
+                const li = document.createElement('li');
+                li.className = 'cm-comment';
+
+                const avatar = document.createElement('span');
+                avatar.className = 'cm-avatar';
+                avatar.setAttribute('aria-hidden', 'true');
+                avatar.textContent = c.name.charAt(0).toUpperCase();
+
+                const body = document.createElement('div');
+                body.className = 'cm-body';
+
+                const head = document.createElement('p');
+                head.className = 'cm-head';
+                const name = document.createElement('strong');
+                name.textContent = c.name;
+                const when = document.createElement('span');
+                when.textContent = new Date(c.time).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
+                head.append(name, when);
+
+                const msg = document.createElement('p');
+                msg.className = 'cm-msg';
+                msg.textContent = c.text;        // textContent keeps comments safe from HTML injection
+
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'cm-del';
+                del.textContent = 'Delete';
+                del.addEventListener('click', () => {
+                    cmItems = cmItems.filter((x) => x.id !== c.id);
+                    cmSave(cmItems);
+                    cmRender();
+                });
+
+                body.append(head, msg, del);
+                li.append(avatar, body);
+                cmList.append(li);
+            });
+        }
+
+        cmText.addEventListener('input', () => {
+            document.getElementById('cm-count').textContent = cmText.value.length;
+        });
+
+        cmForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = cmText.value.trim();
+            document.getElementById('cm-err').hidden = !!msg;
+            if (!msg) { cmText.focus(); return; }
+
+            // NOTE: saved in this browser only. Connect a real service here to share between visitors.
+            cmItems.unshift({
+                id: Date.now(),
+                name: document.getElementById('cm-who').value.trim() || 'Anonymous',
+                text: msg,
+                time: Date.now()
+            });
+            cmSave(cmItems);
+            cmRender();
+            cmForm.reset();
+            document.getElementById('cm-count').textContent = 0;
+        });
+
+        cmRender();
+    </script>
+</body>
+</html>

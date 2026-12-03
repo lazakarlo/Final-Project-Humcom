@@ -1,0 +1,102 @@
+/* Plain Developers page */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #1a237e;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+}
+
+a { color: #ffffff; }
+
+h1 {
+    font-size: 36px;
+    margin: 24px 0 4px;
+}
+
+.lead { margin: 0 0 24px; }
+
+.small { margin: 12px 0 24px; font-size: 14px; }
+
+/* Six photos in one row */
+.team {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid #ffffff;
+    background: none;
+    cursor: pointer;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 50% 35%;
+}
+
+.name { margin: 6px 0 0; font-size: 14px; }
+
+/* Plain buttons */
+.links { margin: 0; }
+
+.button {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 8px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #ffffff;
+}
+
+.button:hover { background: #ffffff; color: #1a237e; }
+
+/* Photo viewer */
+dialog {
+    padding: 8px;
+    border: 1px solid #ffffff;
+    background: #000000;
+    max-width: 96vw;
+    max-height: 96vh;
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+
+dialog img {
+    display: block;
+    max-width: 90vw;
+    max-height: 80vh;
+    margin-top: 8px;
+}
+
+#close {
+    padding: 6px 14px;
+    border: 1px solid #ffffff;
+    background: #000000;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .team { display: flex; overflow-x: auto; padding-bottom: 12px; }
+    .team li { flex: 0 0 150px; }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Philippines Watch Dogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Finale.css = shared look (background, collage, signup). FeedBack.css = this page only. -->
+    <link rel="stylesheet" href="FirstPage.css">
+    <link rel="stylesheet" href="FeedBack.css">
+</head>
+<body>
+
+    <div class="flag-bg" aria-hidden="true"></div>
+
+
+    <aside class="collage">
+        <img src="sidepic.jpg" alt="Illustration of a boy flying a kite on a rooster atop a cart carried by animals">
+    </aside>
+
+    <main class="main">
+
+        <header class="fb-header">
+            <div class="fb-header-text">
+                <a class="back-link" href="Lobby.html"><span aria-hidden="true">←</span> Back to Lobby</a>
+                <h1 class="fb-title">We'd love to hear from you</h1>
+                <p class="fb-intro">
+                    Got an idea, a favorite feature or something we can do better? Tell us.
+                    Every message helps make Philippines Watch Dogs more fun for everyone.
+                </p>
+            </div>
+            <div class="mascot">
+                <p class="bubble">Woof! Tell us everything. 💬</p>
+                <img src="dog1.png" alt="Our mascot, a blue and red dog">
+            </div>
+        </header>
+
+        <div class="fb-layout">
+
+            <!-- Form -->
+            <section class="panel form-panel">
+                <form id="fb-form" novalidate>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="fullname">Username <span class="opt"></span></label>
+                            <input type="text" id="fullname" name="name" placeholder="" autocomplete="name">
+                        </div>
+                        <div class="field">
+                            <label for="email">Email <span class="opt">(optional)</span></label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+                        </div>
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>How was the website? <span class="req">*</span></legend>
+                        <div class="pills">
+                            <input type="radio" name="rating" id="r5" value="Excellent" required>
+                            <label for="r5"><span aria-hidden="true"></span> Excellent</label>
+                            <input type="radio" name="rating" id="r4" value="Good">
+                            <label for="r4"><span aria-hidden="true"></span> Good</label>
+                            <input type="radio" name="rating" id="r3" value="Average">
+                            <label for="r3"><span aria-hidden="true"></span> Average</label>
+                            <input type="radio" name="rating" id="r2" value="Needs improvement">
+                            <label for="r2"><span aria-hidden="true"></span> Needs work</label>
+                        </div>
+                        <p class="error" id="rating-error" hidden>Please pick one so we know how we're doing.</p>
+                    </fieldset>
+
+                    <fieldset class="field">
+                        <legend>What do you enjoy most? <span class="opt">(pick any)</span></legend>
+                        <div class="pills">
+                            <input type="checkbox" name="likes" id="l1" value="News"><label for="l1">📰 News</label>
+                            <input type="checkbox" name="likes" id="l4" value="Stories"><label for="l4">📚 Stories</label>
+                            <input type="checkbox" name="likes" id="l5" value="Design"><label for="l5">🎨 Design</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="field">
+                        <legend>Would you recommend us to a friend?</legend>
+                        <div class="pills">
+                            <input type="radio" name="recommend" id="rec-yes" value="Yes"><label for="rec-yes">👍 Yes</label>
+                            <input type="radio" name="recommend" id="rec-no" value="No"><label for="rec-no">👎 Not yet</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="message">Your message</label>
+                        <textarea id="message" name="message" maxlength="500" rows="5"
+                            placeholder="Ideas, shout-outs, bugs, issue, suggestions…"></textarea>
+                        <p class="count"><span id="count">0</span> / 500</p>
+                    </div>
+
+                    <div class="check">
+                        <input type="checkbox" id="updates" name="updates">
+                        <label for="updates">Send me updates when new features arrive</label>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="send">Send feedback</button>
+                        <button type="reset" class="clear">Clear</button>
+                    </div>
+                </form>
+
+                <!-- Shown after sending -->
+                <div class="thanks" id="thanks" hidden tabindex="-1">
+                    <span class="thanks-icon" aria-hidden="true"></span>
+                    <h2>Maraming salamat!</h2>
+                    <p>Thank you for your feedback. It really helps us get better.</p>
+                    <button type="button" class="send" id="again">Send another</button>
+                </div>
+            </section>
+
+            <!-- Side info -->
+            <aside class="side">
+                <section class="panel mini blue">
+                <section class="panel mini sun">
+                    <h2> Looking for ideas?</h2>
+                    <ul>
+                        <li>A meme we should feature</li>
+                        <li>A Filipino artist we should play</li>
+                        <li>A fun fact about your hometown</li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+
+    </main>
+
+    <script>
+        const form = document.getElementById('fb-form');
+        const thanks = document.getElementById('thanks');
+        const ratingError = document.getElementById('rating-error');
+        const message = document.getElementById('message');
+        const count = document.getElementById('count');
+
+        message.addEventListener('input', () => { count.textContent = message.value.length; });
+        form.addEventListener('reset', () => { count.textContent = 0; ratingError.hidden = true; });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rated = form.querySelector('input[name="rating"]:checked');
+            ratingError.hidden = !!rated;
+            if (!rated) { document.getElementById('r5').focus(); return; }
+            if (!form.email.checkValidity()) { form.email.reportValidity(); return; }
+
+            // NOTE: nothing is sent anywhere yet. Connect a form service here later.
+            form.hidden = true;
+            thanks.hidden = false;
+            thanks.focus();
+        });
+
+        document.getElementById('again').addEventListener('click', () => {
+            form.reset();
+            thanks.hidden = true;
+            form.hidden = false;
+        });
+    </script>
+</body>
+</html>

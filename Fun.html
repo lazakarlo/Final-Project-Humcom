@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developers | Philippines Watch Dogs</title>
+    <link rel="stylesheet" href="Fun.css">
+</head>
+<body>
+
+    <main class="page">
+
+
+        <h1>You have found an Easter EGG</h1>
+        <p class="lead"><b>Congratulations!!</b></p>
+
+        <!-- To add a name under a photo, put this after the button: <p class="name">Name, Role</p> -->
+        <ul class="team">
+            <li><button type="button" class="photo" data-full="1.jpg" data-alt="Developer 1"><img src="1.jpg" alt="Developer 1" loading="lazy"></button></li>
+            <li><button type="button" class="photo" data-full="2.jpg" data-alt="Developer 2"><img src="2.jpg" alt="Developer 2" loading="lazy"></button></li>
+            <li><button type="button" class="photo" data-full="3.jpg" data-alt="Developer 3"><img src="3.jpg" alt="Developer 3" loading="lazy"></button></li>
+            <li><button type="button" class="photo" data-full="4.jpg" data-alt="Developer 4"><img src="4.jpg" alt="Developer 4" loading="lazy"></button></li>
+            <li><button type="button" class="photo" data-full="5.jpg" data-alt="Developer 5"><img src="5.jpg" alt="Developer 5" loading="lazy"></button></li>
+            <li><button type="button" class="photo" data-full="6.jpg" data-alt="Developer 6"><img src="6.jpg" alt="Developer 6" loading="lazy"></button></li>
+        </ul>
+
+        <p>YOU FOUND US.</p>
+
+        <p class="links">
+            <a class="button" href="FirstPage.html">Home</a>
+            <a class="button" href="Lobby.html">Lobby</a>
+        </p>
+
+    </main>
+
+    <dialog id="viewer">
+        <button type="button" id="close">Close</button>
+        <img id="viewer-img" src="" alt="">
+    </dialog>
+     <center><p>I just wanna appreciate you ma'am for being patient towards us if we do retake this subject just know that we will be trying harder and we just wanna thank you for the lessons </p></center>
+
+
+      <blockquote>
+	<center><table width="100%" cellpadding="30">
+  <tr>
+    <td width="50%" valign="top">
+      <h1>Oh My Days </h1><p> Me when i tried making my own website without Ai</p>
+      <ul class="team">
+       <li><class="photo" class="photo" data-alt="Developer 1" data-full="war.png" style="width: 200px; height: 200px;" ><img src="war.png" alt="Developer 1" loading="lazy"></button></li>
+        <li><class="photo" class="photo" data-alt="Developer 1" data-full="pain.jpg" style="width: 200px; height: 200px;"><img src="pain.jpg" alt="Developer 1" loading="lazy"></button></li>
+      </ul>
+    </td>
+
+   </table></center>
+         </blockquote>
+
+    <script>
+        const viewer = document.getElementById('viewer');
+        const big = document.getElementById('viewer-img');
+
+        document.querySelectorAll('.photo').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                big.src = btn.dataset.full;
+                big.alt = btn.dataset.alt;
+                viewer.showModal();
+            });
+        });
+
+        document.getElementById('close').addEventListener('click', function () { viewer.close(); });
+        viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+    </script>
+</body>
+</html>

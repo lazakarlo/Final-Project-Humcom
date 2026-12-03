@@ -1,0 +1,137 @@
+/* Page-specific styles. Shared styles (background, collage, signup) live in Finale.css */
+
+:root { --blue: #6f95ff; --red: #ff6b7d; --sun: #ffd54f; }
+
+/* ---------- Header ---------- */
+.fb-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.fb-header-text { flex: 1 1 380px; max-width: 760px; }
+
+.back-link { display: inline-block; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 14px; }
+.back-link:hover { text-decoration: underline; }
+
+.fb-title {
+    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+    font-size: clamp(34px, 5.2vw, 64px);
+    line-height: 1.05;
+    text-shadow: 0 0 14px rgba(255, 213, 79, 0.5);
+}
+
+.fb-intro { font-size: clamp(17px, 1.9vw, 22px); line-height: 1.5; margin-top: 16px; max-width: 52ch; }
+
+.mascot { flex: 0 1 240px; display: flex; flex-direction: column; align-items: center; }
+.mascot img {
+    width: clamp(130px, 17vw, 230px); height: auto;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    animation: bob 3s ease-in-out infinite;
+}
+
+.bubble { position: relative; background: #fff; color: #111; font-weight: 600; padding: 10px 18px; border-radius: 18px; margin-bottom: 14px; }
+.bubble::after {
+    content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -9px;
+    border: 9px solid transparent; border-bottom: 0; border-top-color: #fff;
+}
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------- Layout ---------- */
+.fb-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 28px; margin-top: 36px; align-items: start; }
+
+.panel {
+    background: rgba(10, 12, 50, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.form-panel { padding: 28px; border-top: 5px solid var(--blue); }
+
+/* ---------- Form ---------- */
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+
+.field { margin-bottom: 22px; border: 0; min-width: 0; }
+
+label, legend { display: block; font-weight: 600; font-size: 16px; margin-bottom: 8px; padding: 0; }
+.opt { font-weight: 400; color: var(--muted); font-size: 14px; }
+.req { color: var(--red); }
+
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    font: inherit;
+    color: #111;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 11px 12px;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus { border-color: var(--sun); outline: none; }
+textarea { resize: vertical; min-height: 120px; }
+.count { text-align: right; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* Pill choices (radios and checkboxes) */
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pills input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.pills label {
+    margin: 0;
+    padding: 9px 16px;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pills label:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+.pills input:checked + label { background: var(--sun); color: #111; border-color: var(--sun); font-weight: 600; }
+.pills input:focus-visible + label { outline: 3px solid #fff; outline-offset: 2px; }
+
+.error { color: #ffb3bd; font-weight: 600; margin-top: 8px; }
+
+.check { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.check input { width: 20px; height: 20px; accent-color: var(--sun); }
+.check label { margin: 0; font-weight: 400; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.send, .clear {
+    font: inherit; font-weight: 700; cursor: pointer;
+    padding: 13px 28px; border-radius: 999px; border: 0;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.send { background: var(--sun); color: #111; }
+.send:hover { background: #ffe082; transform: scale(1.04); }
+.clear { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); }
+.clear:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* ---------- Thank you ---------- */
+.thanks { text-align: center; padding: 40px 10px; }
+.thanks:focus { outline: none; }
+.thanks-icon { font-size: 64px; display: block; margin-bottom: 10px; }
+.thanks h2 { font-family: 'Space Grotesk', 'Segoe UI', sans-serif; font-size: 34px; margin-bottom: 8px; }
+.thanks p { font-size: 18px; margin-bottom: 22px; color: var(--muted); }
+
+/* ---------- Side cards ---------- */
+.side { display: grid; gap: 20px; }
+.mini { --c: var(--blue); padding: 22px; border-top: 5px solid var(--c); }
+.mini.red { --c: var(--red); }
+.mini.sun { --c: var(--sun); }
+.mini h2 { font-family: 'Space Grotesk', 'Segoe UI', sans-serif; font-size: 22px; margin-bottom: 8px; }
+.mini p, .mini li { line-height: 1.55; color: var(--muted); }
+.mini ul { padding-left: 20px; }
+.mini li::marker { color: var(--c); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) { .fb-layout { grid-template-columns: 1fr; } }
+
+@media (max-width: 768px) {
+    .mascot { order: -1; }
+    .form-panel { padding: 20px; }
+    .actions .send, .actions .clear { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot img { animation: none; }
+    .pills label, .send, .clear { transition: none; }
+    .pills label:hover, .send:hover { transform: none; }
+}

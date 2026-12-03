@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobby | Philippines Watch Dogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Finale.css = shared look (background, collage, buttons). Lobby.css = this page only. -->
+    <link rel="stylesheet" href="FirstPage.css">
+    <link rel="stylesheet" href="Lobby.css">
+</head>
+<body>
+
+    <div class="flag-bg" aria-hidden="true"></div>
+
+
+    <aside class="collage">
+        <img src="sidepic.jpg" alt="Illustration of a boy flying a kite on a rooster atop a cart carried by animals">
+    </aside>
+
+    <main class="main">
+
+        <header class="lobby-header">
+            <div class="lobby-header-text">
+                <a class="back-link" href="FirstPage.html"><span aria-hidden="true">←</span> Back</a>
+                <p class="today" id="today">Welcome</p>
+                <h1 class="lobby-title"><span id="greeting"></span> Kabayan!</h1>
+                <p class="lobby-intro">
+                    This is the lobby, your starting point. Pick a door below to catch up on the news,
+                    laugh at a meme, find a new song or learn something fun about the Philippines.
+                </p>
+            </div>
+
+            <div class="mascot">
+                <p class="bubble">Where to today? 🐾</p>
+                <img src="dog1.png" alt="Our mascot, a blue and red dog">
+            </div>
+        </header>
+
+        <section class="cards" aria-label="Choose where to go">
+
+            <a class="card" href="DailyDose.html">
+                <span class="card-icon" aria-hidden="true">📰</span>
+                <h2>Daily Dose of the Internet</h2>
+                <p>Today's top stories, trending topics and buzz, all in one quick scroll.</p>
+                <span class="go">Open <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="card" href="FunFacts.html">
+                <span class="card-icon" aria-hidden="true">📚</span>
+                <h2>Stories &amp; Fun Facts</h2>
+                <p>Discover Filipino culture, food, festivals, traditions and surprising things we filipino do.</p>
+                <span class="go">Open <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="card" href="FeedBack.html">
+                <span class="card-icon" aria-hidden="true">💬</span>
+                <h2>Feedback</h2>
+                <p>Tell us what you love and what we can do better. We read every message.</p>
+                <span class="go">Open <span aria-hidden="true">→</span></span>
+            </a>
+
+        </section>
+
+        <section class="fact-box" aria-live="polite">
+            <p class="fact-label">🌟 Did you know?</p>
+            <p class="fact-text" id="fact">The Philippines is made up of 7,641 islands.</p>
+            <button type="button" class="fact-btn" id="fact-btn">Another fun fact</button>
+        </section>
+
+    </main>
+
+    <script>
+        // Time-of-day greeting and today's date
+        const now = new Date();
+        const h = now.getHours();
+        document.getElementById('greeting').textContent =
+            h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+        document.getElementById('today').textContent =
+            now.toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric' });
+
+        // Random fun facts
+        const facts = [
+            'The Philippines is made up of 7,641 islands.',
+            'More than 170 languages are spoken across the Philippines.',
+            'Christmas music starts as early as September 1 in the Philippines.',
+            'The Philippine eagle is one of the largest and most powerful eagles in the world.',
+            'Mayon Volcano in Albay is famous for its nearly perfect cone shape.',
+            'Independence was declared on June 12, 1898, in Kawit, Cavite.'
+        ];
+        const factEl = document.getElementById('fact');
+        let last = 0;
+        document.getElementById('fact-btn').addEventListener('click', () => {
+            let i;
+            do { i = Math.floor(Math.random() * facts.length); } while (i === last);
+            last = i;
+            factEl.textContent = facts[i];
+        });
+    </script>
+</body>
+</html>

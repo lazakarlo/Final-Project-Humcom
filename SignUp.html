@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Philippines Watch Dogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Finale.css = shared look (background, collage). SignUp.css = this page only. -->
+    <link rel="stylesheet" href="FirstPage.css">
+    <link rel="stylesheet" href="SignUp.css">
+</head>
+<body>
+
+    <div class="flag-bg" aria-hidden="true"></div>
+
+    <aside class="collage">
+        <img src="sidepic.jpg" alt="Illustration of a boy flying a kite on a rooster atop a cart carried by animals">
+    </aside>
+
+    <main class="main">
+
+        <header class="su-header">
+            <div class="su-header-text">
+                <a class="back-link" href="FirstPage.html"><span aria-hidden="true">←</span> Back to home</a>
+                <h1 class="su-title">Join the Watch Dogs</h1>
+                <p class="su-intro">
+                    Make an account to get your own daily dose of Philippine news, memes, music and fun.
+                    It only takes a minute.
+                </p>
+            </div>
+            <div class="mascot">
+                <p class="bubble">Welcome to the pack! 🐾</p>
+                <img src="dog1.png" alt="Our mascot, a blue and red dog">
+            </div>
+        </header>
+
+        <div class="su-layout">
+
+            <section class="panel form-panel">
+                <form id="su-form" novalidate>
+
+                    <div class="field">
+                        <label for="name">Display name</label>
+                        <input type="text" id="name" name="name" placeholder="What should we call you?" autocomplete="nickname" aria-describedby="name-err">
+                        <p class="error" id="name-err" hidden>Please enter a name.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="email-err">
+                        <p class="error" id="email-err" hidden>Please enter a valid email address.</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="pw">Password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="pw" name="password" autocomplete="new-password" aria-describedby="pw-hint pw-err">
+                                <button type="button" class="show" id="toggle" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            <p class="hint" id="pw-hint">At least 8 characters.</p>
+                            <p class="error" id="pw-err" hidden>Password must be at least 8 characters.</p>
+                        </div>
+                        <div class="field">
+                            <label for="pw2">Confirm password</label>
+                            <input type="password" id="pw2" name="confirm" autocomplete="new-password" aria-describedby="pw2-err">
+                            <p class="error" id="pw2-err" hidden>The passwords don't match.</p>
+                        </div>
+                    </div>
+
+                    
+
+                    <div class="check">
+                        <input type="checkbox" id="updates" name="updates">
+                        <label for="updates">Send me updates when new features arrive</label>
+                    </div>
+
+                    <div class="check">
+                        <input type="checkbox" id="terms" name="terms" aria-describedby="terms-err">
+                        <label for="terms">I agree to be kind and respectful to the community</label>
+                    </div>
+                    <p class="error" id="terms-err" hidden>Please tick this box to continue.</p>
+
+                    <button type="submit" class="send">Create my account</button>
+                    <p class="login">Already have an account? <a href="Login.html">Log in</a></p>
+                </form>
+
+                <div class="thanks" id="thanks" hidden tabindex="-1">
+                    <span class="thanks-icon" aria-hidden="true">🎉</span>
+                    <h2 id="welcome">Welcome!</h2>
+                    <p>Your account is ready. Let's find your first daily dose.</p>
+                    <a href="Lobby.html" class="send">Go to the Lobby →</a>
+                </div>
+            </section>
+
+            <aside class="side">
+                <section class="panel mini blue">
+                    <h2>🌟 What you get</h2>
+                    <ul>
+                        <li>A daily dose that fits your interests</li>
+                        <li>Save stories, memes and songs you love</li>
+                        <li>Share ideas and shape what we build next</li>
+                    </ul>
+                </section>
+                <section class="panel mini red">
+                    <h2>🔒 Privacy promise</h2>
+                    <p>We never sell or share your data, and we don't track you. Your identity is yours to keep.</p>
+                </section>
+                <section class="panel mini sun">
+                    <h2>🇵🇭 Mabuhay!</h2>
+                    <p>Everyone is welcome here, whether you live in the Philippines or love it from afar.</p>
+                </section>
+            </aside>
+        </div>
+
+    </main>
+
+    <script>
+        const form = document.getElementById('su-form');
+        const $ = (id) => document.getElementById(id);
+        const show = (id, bad) => { $(id).hidden = !bad; };
+
+        // Show / hide password
+        $('toggle').addEventListener('click', () => {
+            const hidden = $('pw').type === 'password';
+            $('pw').type = hidden ? 'text' : 'password';
+            $('toggle').textContent = hidden ? 'Hide' : 'Show';
+            $('toggle').setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+            $('toggle').setAttribute('aria-pressed', hidden);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const checks = [
+                ['name-err',  !$('name').value.trim(),                        'name'],
+                ['email-err', !/^\S+@\S+\.\S+$/.test($('email').value.trim()), 'email'],
+                ['pw-err',    $('pw').value.length < 8,                       'pw'],
+                ['pw2-err',   $('pw').value !== $('pw2').value,               'pw2'],
+                ['terms-err', !$('terms').checked,                            'terms']
+            ];
+            let firstBad = null;
+            checks.forEach(([err, bad, field]) => {
+                show(err, bad);
+                if (bad && !firstBad) firstBad = field;
+            });
+            if (firstBad) { $(firstBad).focus(); return; }
+
+            // NOTE: nothing is saved or sent yet. Connect a real sign-up service here later.
+            $('welcome').textContent = 'Welcome, ' + $('name').value.trim() + '!';
+            form.hidden = true;
+            $('thanks').hidden = false;
+            $('thanks').focus();
+        });
+    </script>
+</body>
+</html>
